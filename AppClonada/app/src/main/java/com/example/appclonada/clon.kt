@@ -21,17 +21,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Define custom colors matching the UI
-val BoyGreen = Color(0xFF1C996B)
-val GirlPink = Color(0xFFD84F7A)
-val ButtonBlue = Color(0xFF780A39)
+
+val BotonBoy = Color(0xFF1C996B)
+val BotonGirl = Color(0xFFD84F7A)
+val BotonSave = Color(0xFF780A39)
 val TextGray = Color(0xFF000000)
 val LightGrayText = Color(0xFF2F2F2F)
-val AppBackground = Color(0xFFF2D2CC)
+val FondoColor = Color(0xFFF2D2CC)
 
 @Composable
 fun CreateProfileScreen() {
-    // 1. Added state for gender selection
     var selectedGender by remember { mutableStateOf("Boy") }
     var selectedAge by remember { mutableStateOf(5) }
 
@@ -39,7 +38,7 @@ fun CreateProfileScreen() {
         modifier = Modifier
 
             .fillMaxSize()
-            .background(AppBackground)
+            .background(FondoColor)
             .padding(top = 16.dp, bottom = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -47,23 +46,22 @@ fun CreateProfileScreen() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // 2. Updated Gender Selection to use the state
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center
         ) {
             GenderButton(
                 text = "Boy",
-                isSelected = selectedGender == "Boy", // Checks if "Boy" is the current state
-                color = BoyGreen,
-                onClick = { selectedGender = "Boy" }  // Updates state to "Boy" when clicked
+                isSelected = selectedGender == "Boy",
+                color = BotonBoy,
+                onClick = { selectedGender = "Boy" }
             )
             Spacer(modifier = Modifier.width(16.dp))
             GenderButton(
                 text = "Girl",
-                isSelected = selectedGender == "Girl", // Checks if "Girl" is the current state
-                color = GirlPink,
-                onClick = { selectedGender = "Girl" }  // Updates state to "Girl" when clicked
+                isSelected = selectedGender == "Girl",
+                color = BotonGirl,
+                onClick = { selectedGender = "Girl" }
             )
         }
 
@@ -89,12 +87,12 @@ fun CreateProfileScreen() {
         Spacer(modifier = Modifier.height(32.dp))
 
         Button(
-            onClick = { /* Does nothing */ },
+            onClick = {},
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp, vertical = 16.dp)
                 .height(56.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = ButtonBlue),
+            colors = ButtonDefaults.buttonColors(containerColor = BotonSave),
             shape = RoundedCornerShape(16.dp)
         ) {
             Text(
@@ -116,13 +114,13 @@ fun TopBar() {
         contentAlignment = Alignment.Center
     ) {
         IconButton(
-            onClick = { /* Does nothing */ },
+            onClick = {},
             modifier = Modifier.align(Alignment.CenterStart)
         ) {
             Icon(
                 imageVector = Icons.Default.ArrowBack,
                 contentDescription = "Back",
-                tint = ButtonBlue
+                tint = BotonSave
             )
         }
         Text(
@@ -134,17 +132,16 @@ fun TopBar() {
     }
 }
 
-// 3. Added the onClick parameter to the GenderButton signature
 @Composable
 fun GenderButton(
     text: String,
     isSelected: Boolean,
     color: Color,
-    onClick: () -> Unit // <-- NEW: This allows the button to talk back to the main screen
+    onClick: () -> Unit
 ) {
     Box(modifier = Modifier.padding(top = 8.dp, end = 8.dp)) {
         Button(
-            onClick = onClick, // <-- NEW: Triggers the action passed from above
+            onClick = onClick,
             modifier = Modifier
                 .width(130.dp)
                 .height(56.dp),
